@@ -5,6 +5,9 @@ import type { SDK } from '../../../src/types/sdk';
 
 const CANDIDATES_URL = 'https://state.sdkman.io/candidates';
 
+// The SDKMAN! CLIs are State candidates, but not SDKs users install.
+const EXCLUDED_CANDIDATES = new Set(['sdkcli', 'sdkrs']);
+
 type Candidate = {
   candidate: string;
   name: string;
@@ -43,19 +46,21 @@ async function fetchSDKs(): Promise<Candidate[]> {
 }
 
 function parseSDKs(candidates: Candidate[]): SDK[] {
-  return candidates.map((item) => {
-    if (!item.candidate || !item.name || !item.website_url) {
-      throw new Error(
-        `Incomplete candidate from ${CANDIDATES_URL}: ${JSON.stringify(item)}`,
-      );
-    }
+  return candidates
+    .filter((item) => !EXCLUDED_CANDIDATES.has(item.candidate))
+    .map((item) => {
+      if (!item.candidate || !item.name || !item.website_url) {
+        throw new Error(
+          `Incomplete candidate from ${CANDIDATES_URL}: ${JSON.stringify(item)}`,
+        );
+      }
 
-    return {
-      id: item.candidate,
-      title: item.name,
-      url: item.website_url,
-      description: item.description,
-      defaultVersion: item.default,
-    };
-  });
+      return {
+        id: item.candidate,
+        title: item.name,
+        url: item.website_url,
+        description: item.description,
+        defaultVersion: item.default,
+      };
+    });
 }
