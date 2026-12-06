@@ -26,7 +26,7 @@ export default async function generateSDKs() {
 }
 
 async function fetchSDKs(): Promise<Candidate[]> {
-  const res = await fetch(CANDIDATES_URL);
+  const res = await fetch(`${CANDIDATES_URL}?t=${Date.now()}`);
 
   if (!res.ok) {
     throw new Error(
