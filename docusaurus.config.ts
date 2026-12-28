@@ -62,7 +62,7 @@ const config: Config = {
   ],
 
   plugins: [
-    'docusaurus-plugin-sass',
+    './src/plugins/sass.ts',
     './src/plugins/google-fonts.ts',
     './src/plugins/jdks-details.ts',
     './src/plugins/sdks-details.ts',
